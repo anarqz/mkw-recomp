@@ -556,6 +556,7 @@ static volatile int32_t hack_keys;
 static uint64_t hack_seen_ns;
 
 static void hack_listening(int on[3]) {
+    if (hacks_locked()) return;   // a plugin's lock (core/hacks/lock.c): turbo and freeze are inert, their pairs the game's
     const char *t = cfg_value("MKW_TURBO");
     on[HACK_KEY_TURBO] = !strcmp(t, "hold") || !strcmp(t, "toggle");
     on[HACK_KEY_FREEZE] = on[HACK_KEY_STEP] = cfg_bool("MKW_FREEZE_KEYS");
