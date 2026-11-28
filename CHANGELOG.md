@@ -6,6 +6,41 @@ its issue, #N), `### Tested` (what was run from the packages before publishing) 
 From 0.1.19, `### Changes` has `#### For players` (what a player sees) and `#### For developers` (small optimisations,
 measurements and diagnostics, and what is off by default with the reason); the summary only says what matters most.
 
+## 0.1.19-mkwmp
+
+The MKWMP release line of mkw-recomp (fork anarqz/mkw-recomp): upstream 0.1.19 as released, plus plugin API 5 and 6,
+which MKWMP's mod (`mods/mkwmp`) uses for its overlay and its in-game page. Not an upstream release: report problems
+here, not to adriadam10/mkw-recomp.
+
+### Changes
+
+#### For players
+
+- **Everything of upstream 0.1.19** (the section below).
+- **Plugin APIs 5 and 6 as in 0.1.18-mkwmp**, on 0.1.19's code: a plugin's overlay blocks the game's input and gives it
+  back with 0.1.19's per-button release (#582), so a stuck button cannot keep the controls dead after it closes.
+- **`hacks_lock` covers 0.1.19's controller pairs** (Minus + ZR / ZL / R, `MKW_HACK_PAD`): while a plugin locks the
+  hacks, the pairs are inert and their buttons reach the game, and the Hacks tab greys the row out with Turbo and
+  Freeze keys. F5's pause stays as upstream made it (online the game runs on behind it).
+- **The game code id is upstream 0.1.19's (`c9bbcb75a9ac9a49`, as 0.1.16 to 0.1.18)**: a game set up with any of
+  those keeps its game code.
+- **The start screen's updater checks this fork's releases** (`MKW_UPDATE_REPO` still overrides it).
+
+#### For developers
+
+- 0.1.19 drops the Logic rate row and ignores `logic_hz` in mkw.ini (#817): `hacks_lock` still reports
+  `MKW_HACK_LOGIC_HZ` when the environment set another rate.
+
+### Tested
+
+- CI builds of this branch (the Windows runtime, both packages, and the overlay example plugin).
+- Not run before publishing: the whole setup from these packages. This release ships in an MKWMP prerelease first.
+
+### Known issues
+
+- Plugin APIs 5 and 6 are this fork's, not upstream's: a mod that uses them runs with those parts off on upstream's
+  releases.
+
 ## 0.1.19
 
 **Split screen: we need your help.** 2-4 player split screen is still below the console's frame rate on most PCs
