@@ -26,8 +26,8 @@ extern "C" {
 
 // ---- state, any thread
 int menu_is_open(void);
-void menu_toggle(void);                   // F1 / Esc on the keyboard, Minus+Plus on the pad (a plugin's page first)
-void menu_toggle_own(void);               // the runtime's menu, never a plugin's page (MkwPluginApi.menu_open)
+void menu_toggle(void);                   // F1 / Esc on the keyboard, Minus+Plus on the pad; opening goes to a
+                                          // plugin's page instead while one holds the menu (menu_redirect)
 void menu_test_now(void);                 // ctl "menu": MKW_MENU_TEST's walk over the tabs from the next frame
 void menu_perf_cycle(void);               // F10: the performance overlay off, fps, full
 void menu_mute_key(int key);              // a key down outside the menu: the Mute Toggle row's keys flip MKW_MUTE
