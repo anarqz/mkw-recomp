@@ -6,6 +6,40 @@ its issue, #N), `### Tested` (what was run from the packages before publishing) 
 From 0.1.19, `### Changes` has `#### For players` (what a player sees) and `#### For developers` (small optimisations,
 measurements and diagnostics, and what is off by default with the reason); the summary only says what matters most.
 
+## 0.1.20-mkwmp
+
+The MKWMP release line of mkw-recomp (fork anarqz/mkw-recomp): upstream 0.1.20 as released, plus plugin API 5 and 6,
+which MKWMP's mod (`mods/mkwmp`) uses for its overlay and its in-game page. Not an upstream release: report problems
+with MKWMP's bug form (anarqz/mkwmp), not to adriadam10/mkw-recomp.
+
+### Changes
+
+#### For players
+
+- **Everything of upstream 0.1.20** (the section below): the memory leak at 1440 fixed, racing wheels, 2-player split
+  screen at the chosen resolution.
+- **Plugin APIs 5 and 6 as in 0.1.19-mkwmp**, on 0.1.20's code, with `hacks_lock` over the controller pairs.
+- **The start screen's Report a bug buttons open MKWMP's bug form.** This fork takes no issues: Report a bug (Tools)
+  and the last run's Report opened `anarqz/mkw-recomp/issues/new`, a 404. A known problem's "see #N" opens upstream's
+  issue #N, the issue bot's number.
+- **The game code id is upstream 0.1.20's (`c9bbcb75a9ac9a49`, as 0.1.16 to 0.1.19)**: a game set up with any of
+  those keeps its game code.
+- **The start screen's updater checks this fork's releases** (`MKW_UPDATE_REPO` still overrides it).
+
+#### For developers
+
+- 0.1.20's `fill_crash` (win32_mem.c) also fills the crash a `plat_guard_run` catches in a plugin (module "plugin").
+
+### Tested
+
+- CI builds of this branch (the Windows runtime, both packages, and the overlay example plugin).
+- Not run before publishing: the whole setup from these packages.
+
+### Known issues
+
+- Plugin APIs 5 and 6 are this fork's, not upstream's: a mod that uses them runs with those parts off on upstream's
+  releases.
+
 ## 0.1.20
 
 **The memory leak of 0.1.19 is fixed**: with game 1.8.0 at `resolution = 1440`, Windows ran out of memory after
