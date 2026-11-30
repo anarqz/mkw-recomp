@@ -74,8 +74,18 @@ jobs:
       - name: Tools
         run: pacman -Syu --noconfirm --needed git ccache clang lld llvm ninja make cmake pkgconf expat binutils uv python
       - uses: actions/checkout@v7
-      - name: Git trusts the checkout
-        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: ccache in the checkout, kept between runs (build.py compiles through it when installed)
+        run: echo "CCACHE_DIR=$PWD/.ccache" >> "$GITHUB_ENV"
+      - uses: actions/cache@v6
+        with:
+          path: .ccache
+          key: ccache-linux-${{ github.sha }}
+          restore-keys: ccache-linux-
+      - name: Git trusts the checkout; the installed version's tag on HEAD, local only
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git tag -f "$PORT_TAG" HEAD
+          git describe --tags --always --dirty
       - name: VMA header
         run: |
           mkdir -p scratchpad/vma
@@ -94,6 +104,26 @@ jobs:
           tools/plugin/overlay.sh
           cc -std=c11 -O2 -Wall -Wextra -Werror -shared -fPIC -fvisibility=hidden -I runtime/plugin tools/plugin/example_plugin.c -o /tmp/example_plugin.so
           cc -std=c11 -O2 -Wall -Wextra -Werror -shared -fPIC -fvisibility=hidden -I runtime/plugin tools/plugin/probe_plugin.c -o /tmp/probe_plugin.so
+      # the package exactly as release.yml's linux job makes it (setup tools, then the AppImage), for a test on a Deck
+      - uses: actions/cache@v6
+        with:
+          path: build/dist/dl/llvm-*
+          key: llvm-clang-linux-${{ hashFiles('tools/build/llvm_clang.py') }}
+      - name: Setup tools
+        run: uv run tools/build/dist.py --target linux
+      - name: AppImage
+        run: uv run tools/build/release.py --target linux --version "${PORT_TAG#v}"
+      - name: The version did not change; checksums
+        run: |
+          strings build/dist/linux/mkw | grep -x "${PORT_TAG#v}"
+          (cd build/release && sha256sum *.AppImage | tee SHA256SUMS)
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mkw-linux-native-ui
+          path: |
+            build/release/*.AppImage
+            build/release/SHA256SUMS
+          retention-days: 14
 
   checks:
     runs-on: ubuntu-latest
