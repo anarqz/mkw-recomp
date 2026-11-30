@@ -333,12 +333,14 @@ typedef enum {
     // one that cannot be listed
     UI_BROWSE_USE, UI_BROWSE_EMPTY, UI_BROWSE_UNREADABLE,
     // the native start screen's smaller pages (ui/pages: setup, update, profiles, whats_new, about, tools): their
-    // header titles, the welcome of a first run, Rename, and the About and What's new pages' own lines. WHATS_NEW_RUNNING
-    // "... %s ..." (the version in use); CREDIT_* name who made what
+    // header titles, the welcome of a first run, Rename, and the About and What's new pages' own lines (What's new: the
+    // link to every release, a release card's marks, the line while the releases are asked for and when none is known);
+    // CREDIT_* name who made what
     UI_PAGE_ABOUT, UI_PAGE_DONE, UI_SETUP_WELCOME, UI_PLAYER_RENAME,
     UI_ABOUT_NOT_AFFILIATED, UI_ABOUT_LICENCES, UI_ABOUT_LICENCE_FILES, UI_ABOUT_CREDITS, UI_ABOUT_CREDIT_RECOMP,
     UI_ABOUT_CREDIT_UI,
-    UI_WHATS_NEW_RUNNING, UI_WHATS_NEW_NOTES, UI_WHATS_NEW_ALL,
+    UI_WHATS_NEW_ALL, UI_WHATS_NEW_THIS, UI_WHATS_NEW_UNRELEASED, UI_WHATS_NEW_PRERELEASE, UI_WHATS_NEW_LOADING,
+    UI_WHATS_NEW_EMPTY,
     // the native start screen's home (ui/pages/home.cpp): the Get Mods tile, a tile's Ready and Needs attention marks,
     // the update tile's New, the dock's Window (out of fullscreen); and the shell's toast when a mod's pages faulted
     UI_HOME_GET_MODS, UI_HOME_READY, UI_HOME_ATTENTION, UI_HOME_NEW, UI_HOME_WINDOW, UI_SHELL_MOD_FAULT,
@@ -359,7 +361,18 @@ typedef enum {
     // an address a mod asked to open in the browser and the system could not (ui/shell/shell_feed.cpp): the card's
     // title over the address, and its button that puts the address on the clipboard
     UI_SHELL_URL_TITLE, UI_SHELL_URL_COPY,
-    UI_MENU_LAST_ID = UI_SHELL_URL_COPY,
+    // the native UI's file explorer (ui/pages/explorer.cpp): the path row, the columns, the footer's button that opens
+    // the folder in the system's file manager, why a list is empty, the places, the hints, and what each pick asks for
+    UI_EXPL_UP, UI_EXPL_GO, UI_EXPL_PATH_TITLE, UI_EXPL_PLACES, UI_EXPL_COL_NAME, UI_EXPL_COL_MODIFIED, UI_EXPL_COL_SIZE,
+    UI_EXPL_OPEN_SYSTEM, UI_EXPL_EMPTY_FOLDER, UI_EXPL_EMPTY_HIDDEN, UI_EXPL_DENIED, UI_EXPL_MISSING, UI_EXPL_NOT_FOUND,
+    UI_EXPL_TRUNCATED, UI_EXPL_FOLDER_ONLY, UI_EXPL_HOME, UI_EXPL_DOWNLOADS, UI_EXPL_DESKTOP, UI_EXPL_DOCUMENTS, UI_EXPL_STEAM,
+    UI_EXPL_ROOT, UI_EXPL_COMPUTER, UI_EXPL_DRIVE, UI_EXPL_REMOVABLE, UI_EXPL_NETWORK, UI_EXPL_FREE, UI_EXPL_HINT_PLACES,
+    UI_EXPL_HINT_LIST, UI_EXPL_HINT_ALL, UI_EXPL_HINT_FEWER, UI_EXPL_HINT_USE, UI_EXPL_HINT_SYSTEM, UI_EXPL_NOTE_ZIP,
+    UI_EXPL_NOTE_FOLDER, UI_EXPL_NOTE_GAME, UI_EXPL_NOTE_CONTENT,
+    // a mod's details (ui/pages/mods_view.cpp) from what GameBanana said of it when it was installed
+    UI_MODS_VERSION, UI_MODS_CATEGORY, UI_MODS_INSTALLED_FILE, UI_MODS_INSTALLED_ON, UI_MODS_LIKES, UI_MODS_DOWNLOADS,
+    UI_MODS_VIEWS,
+    UI_MENU_LAST_ID = UI_MODS_VIEWS,
     UI_TEXT_COUNT
 } UiTextId;
 
